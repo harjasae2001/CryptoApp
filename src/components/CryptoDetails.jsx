@@ -32,6 +32,7 @@ const CryptoDetails = () => {
   });
   const cryptoDetails = data?.data?.coin;
   if (isFetching) return <Loader />;
+  if (!cryptoDetails) return <p role="status">Market data is unavailable.</p>;
 
   const time = ["3h", "24h", "7d", "30d", "3m", "1y", "3y", "5y"];
 

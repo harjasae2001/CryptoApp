@@ -20,6 +20,7 @@ const Cryptocurrencies = ({ simplified }) => {
   }, [cryptosList, searchTerm]);
 
   if (isFetching) return <Loader />;
+  if (!cryptosList?.data?.coins) return <p role="status">Market data is unavailable.</p>;
 
   return (
     <>

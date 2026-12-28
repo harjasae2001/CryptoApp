@@ -1,30 +1,23 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-const cryptoApiHeaders = {
-  "X-RapidAPI-Key": "1c567d77b5mshbc018b9890bd2d8p149166jsn8790e627e9eb",
-  "X-RapidAPI-Host": "coinranking1.p.rapidapi.com",
-};
-
-const baseUrl = "https://coinranking1.p.rapidapi.com";
-
-const createRequest = (url) => ({ url, headers: cryptoApiHeaders });
-
 export const cryptoApi = createApi({
   reducerPath: "cryptoApi",
-  baseQuery: fetchBaseQuery({ baseUrl }),
+  baseQuery: fetchBaseQuery({ baseUrl: "/api" }),
   endpoints: (builder) => ({
     getCryptos: builder.query({
-      query: (count) => createRequest(`/coins?limit=${count}`),
+      query: (count) => ({ url: "market", params: { type: "coins", count } }),
     }),
     getCryptoDetails: builder.query({
-      query: (coinId) => createRequest(`/coin/${coinId}`),
+      query: (id) => ({ url: "market", params: { type: "coin", id } }),
     }),
     getCryptoHistory: builder.query({
-      query: ({ coinId, timePeriod }) =>
-        createRequest(`/coin/${coinId}/history?timePeriod=${timePeriod}`),
+      query: ({ coinId, timePeriod }) => ({
+        url: "market",
+        params: { type: "history", id: coinId, period: timePeriod },
+      }),
     }),
     getExchanges: builder.query({
-      query: (coinId) => createRequest(`/coin/${coinId}/exchanges`),
+      query: (id) => ({ url: "market", params: { type: "exchanges", id } }),
     }),
   }),
 });
