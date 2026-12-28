@@ -1,11 +1,35 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { serve } from "../netlify/functions/market.mjs";
+import handler, { config, serve } from "../netlify/functions/market.mjs";
 
 const key = "test-only-placeholder";
 function request(query = "type=coins&count=10", method = "GET") {
   return new Request("https://example.org/api/market?" + query, { method });
 }
+
+test("the deployed route reads RAPIDAPI_KEY only on the server", async (t) => {
+  assert.equal(config.path, new URL(request().url).pathname);
+  const original = process.env.RAPIDAPI_KEY;
+  t.after(() => {
+    if (original === undefined) delete process.env.RAPIDAPI_KEY;
+    else process.env.RAPIDAPI_KEY = original;
+  });
+  const upstream = t.mock.method(globalThis, "fetch", async () =>
+    Response.json({ data: { coins: [] } })
+  );
+
+  delete process.env.RAPIDAPI_KEY;
+  assert.equal((await handler(request())).status, 503);
+  assert.equal(upstream.mock.callCount(), 0);
+
+  process.env.RAPIDAPI_KEY = key;
+  const result = await handler(request());
+  assert.equal(result.status, 200);
+  assert.equal(upstream.mock.callCount(), 1);
+  const [, options] = upstream.mock.calls[0].arguments;
+  assert.equal(options.headers["X-RapidAPI-Key"], key);
+  assert.ok(!(await result.text()).includes(key));
+});
 
 test("rejects missing keys, unknown parameters and non-GET requests locally", async () => {
   let called = false;
