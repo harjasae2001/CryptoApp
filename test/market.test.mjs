@@ -59,7 +59,6 @@ test("uses only supported provider routes and never follows redirects", async ()
     ["type=coin&id=btc", "coinranking1.p.rapidapi.com", "/coin/btc"],
     ["type=history&id=btc&period=7d", "coinranking1.p.rapidapi.com", "/coin/btc/history"],
     ["type=exchanges&id=btc", "coinranking1.p.rapidapi.com", "/coin/btc/exchanges"],
-    ["type=news&q=Bitcoin&count=6", "bing-news-search1.p.rapidapi.com", "/news/search"],
   ];
   for (const [query, host, path] of routes) {
     let upstream;

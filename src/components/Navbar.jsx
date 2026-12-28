@@ -1,33 +1,15 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Menu, Typography, Avatar, Button } from "antd";
 import { Link } from "react-router-dom";
 import {
   HomeOutlined,
-  // MoneyCollectOutlined,
   BulbOutlined,
   FundOutlined,
   MenuOutlined,
 } from "@ant-design/icons";
 import icon from "../images/cryptocurrency.png";
 function Navbar() {
-  const [activeMenu, setActiveMenu] = useState(true);
-  const [screenSize, setScreenSize] = useState(null);
-
-  useEffect(() => {
-    const handleResize = () => setScreenSize(window.innerWidth);
-
-    window.addEventListener("resize", handleResize);
-    handleResize();
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  useEffect(() => {
-    if (screenSize < 768) {
-      setActiveMenu(false);
-    } else {
-      setActiveMenu(true);
-    }
-  }, [screenSize]);
+  const [menuOpen, setMenuOpen] = useState(false);
   return (
     <div className="nav-container">
       <div className="logo-container">
@@ -37,12 +19,20 @@ function Navbar() {
         </Typography.Title>
         <Button
           className="menu-control-container"
-          onClick={() => setActiveMenu(!activeMenu)}
+          aria-label="Toggle navigation"
+          aria-expanded={menuOpen}
+          aria-controls="main-menu"
+          onClick={() => setMenuOpen((open) => !open)}
         >
           <MenuOutlined />
         </Button>
       </div>
-      <Menu theme="dark">
+      <Menu
+        id="main-menu"
+        className={menuOpen ? "menu-open" : ""}
+        theme="dark"
+        onClick={() => setMenuOpen(false)}
+      >
         <Menu.Item icon={<HomeOutlined />} key={1}>
           <Link to="/">Home</Link>
         </Menu.Item>
