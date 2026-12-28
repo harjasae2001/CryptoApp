@@ -120,9 +120,12 @@ a:hover {
     display: block !important;
   }
 
-  .ant-menu {
+  .nav-container .ant-menu {
     position: absolute;
     right: 0px;
+  }
+  .nav-container .ant-menu:not(.menu-open) {
+    display: none;
   }
   .home-title {
     font-size: 1.4rem !important;
