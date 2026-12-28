@@ -10,11 +10,12 @@ const { Option } = Select;
 
 const News = ({ simplified }) => {
   const [newsCategory, setNewsCategory] = useState("Cryptocurrency");
-  const { data: cryptoNews } = useGetCryptoNewsQuery({
+  const { data: cryptoNews, isError } = useGetCryptoNewsQuery({
     newsCategory,
     count: simplified ? 6 : 12,
   });
   const { data } = useGetCryptosQuery(100);
+  if (isError) return <p role="status">News is unavailable.</p>;
   if (!cryptoNews?.value) return <Loader />;
   return (
     <Row gutter={[24, 24]}>

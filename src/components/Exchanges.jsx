@@ -20,10 +20,9 @@ const Exchanges = () => {
   const { data: coinName } = useGetCryptoDetailsQuery(coinId);
   const coin = coinName?.data?.coin;
   const exchangesList = data?.data?.exchanges;
-  console.log(exchangesList);
-  console.log(coin.name);
 
   if (isFetching) return <Loader />;
+  if (!exchangesList) return <p role="status">Market data is unavailable.</p>;
 
   return (
     <>

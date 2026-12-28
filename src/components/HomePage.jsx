@@ -11,6 +11,7 @@ const HomePage = () => {
   const { data, isFetching } = useGetCryptosQuery(10);
   const globalStats = data?.data?.stats;
   if (isFetching) return <Loader />;
+  if (!globalStats) return <p role="status">Market data is unavailable.</p>;
   return (
     <>
       <Title level={2} className="heading">
